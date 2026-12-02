@@ -1,0 +1,14 @@
+# 1. Create a pixelrag.yaml config pointing to ./docs
+@"
+source:
+  type: local
+  path: ./docs
+embed:
+  model: Qwen/Qwen3-VL-Embedding-2B
+  device: auto
+output: ./pixel_index
+"@ | Set-Content pixelrag.yaml
+
+# 2. Build the visual tile index and start the local FastAPI search server
+pixelrag index build
+pixelrag serve --index-dir ./pixel_index --port 30001
